@@ -8,7 +8,8 @@ import { defineConfig } from '@astur-mobile/test';
 //
 // Android drives Flutter through the Dart VM service, so two extra things are
 // required (unlike iOS):
-//   - the `flutter` CLI on PATH (or set ASTUR_FLUTTER_PATH), and
+//   - the Flutter version that built the APK, installed (Astur finds it on PATH
+//     or in the usual install folders; ASTUR_FLUTTER_PATH picks one), and
 //   - ASTUR_FLUTTER_PROJECT pointing at the Flutter app's source directory
 //     (the folder with pubspec.yaml).
 //
@@ -20,6 +21,9 @@ export default defineConfig({
   // Deny-list, not an allow-list — a platform opts out, with a reason, so a
   // newly added spec runs here by default instead of silently never running.
   testIgnore: [
+    // Drives the device browser against pages that only the browser config
+    // serves (its webServer). It runs there; here it could only fail.
+    'browser.test.ts',
     // A Flutter session reads its tree from the Dart VM, which only ever
     // contains the app's own widgets. The system photo picker is a different
     // app's UI, so it is structurally invisible here — the same exclusion
