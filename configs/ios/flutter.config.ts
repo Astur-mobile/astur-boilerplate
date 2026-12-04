@@ -33,6 +33,9 @@ export default defineConfig({
   testDir: resolve(repoRoot, 'tests/demo-app'),
   // Deny-list, not an allow-list — see the RN iOS config for why.
   testIgnore: [
+    // Drives the device browser against pages that only the browser config
+    // serves (its webServer). It runs there; here it could only fail.
+    'browser.test.ts',
     // Native photo picker: system UI outside the app, not automatable here.
     'media-upload.test.ts',
     // WKWebView DOM needs ios-webkit-debug-proxy (physical devices only).

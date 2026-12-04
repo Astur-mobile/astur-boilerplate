@@ -61,7 +61,9 @@ ASTUR_FLUTTER_PROJECT=/path/to/flutter-app npm run test:android:flutter
 
 Android Flutter reads the live widget tree through the Dart VM service, so it
 needs `ASTUR_FLUTTER_PROJECT` (the Flutter app's source dir with `pubspec.yaml`)
-and the `flutter` CLI on `PATH`. iOS Flutter reads the XCUITest accessibility
+and the Flutter version that built the demo APK, installed. Astur finds it on
+`PATH` or in the usual install folders; set `ASTUR_FLUTTER_PATH` to pick one
+yourself. iOS Flutter reads the XCUITest accessibility
 tree — no extra setup beyond `assets/Runner.app`. A few specs are
 platform-limited on iOS Flutter (drag-and-drop, media-upload, webview).
 
@@ -125,9 +127,7 @@ Scope to a parent, `filter({ hasText, hasNotText, has, hasNot })`, combine with
 `and()` / `or()`, and pick with `first()` / `last()` / `nth(i)`.
 `tests/demo-app/locator-composition.test.ts` exercises all of it.
 
-> Needs a release newer than `@astur-mobile/test` 0.6.0-beta. Until that is on
-> npm the spec is present but will not typecheck or run — it is here so it
-> arrives with the release rather than after it.
+> Needs `@astur-mobile/test` 0.7.0-beta or newer.
 
 ### WebViews (DOM)
 
